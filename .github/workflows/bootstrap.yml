@@ -11,10 +11,10 @@ jobs:
       - name: Extract source zip
         run: |
           unzip -o musenatix-src.zip -x ".git/*" "__MACOSX/*"
-          rm -f musenatix-src.zip .github/workflows/bootstrap.yml
+          rm -f musenatix-src.zip
+          git checkout -- .github/workflows/build-apk.yml
           ls -la
           test -f .github/workflows/build-apk.yml
-          cat .github/workflows/build-apk.yml
       - name: Commit extracted source
         run: |
           git config user.name "github-actions[bot]"
